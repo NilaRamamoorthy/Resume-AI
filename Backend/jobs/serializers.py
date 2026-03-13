@@ -1,0 +1,20 @@
+from rest_framework import serializers
+from .models import Job, JobApplication
+
+
+class JobSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Job
+        fields = "__all__"
+
+
+class JobApplicationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = JobApplication
+        fields = "__all__"
+        read_only_fields = ["user", "job"]
+
+    def validate_agreed_to_terms(self, value):
+        if not value:
+            raise serializers.ValidationError("You must agree before submitting.")
+        return value
