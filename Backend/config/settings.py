@@ -1,11 +1,31 @@
 from pathlib import Path
 from datetime import timedelta
 import os
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-change-this'
 DEBUG = True
-ALLOWED_HOSTS = ["*"]
+
+# Allow your Vercel frontend + Render backend
+ALLOWED_HOSTS = [
+    "*",
+    "resume-ai-p291.onrender.com",
+    "resume-ai-pied-phi.vercel.app",
+]
+
+# CORS settings
+CORS_ALLOW_ALL_ORIGINS = False
+
+CORS_ALLOWED_ORIGINS = [
+    "https://resume-ai-pied-phi.vercel.app",
+]
+
+# CSRF settings (important for POST requests)
+CSRF_TRUSTED_ORIGINS = [
+    "https://resume-ai-pied-phi.vercel.app",
+    "https://resume-ai-p291.onrender.com",
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -27,7 +47,7 @@ INSTALLED_APPS = [
     'cover_letters',
     'ai_assistant',
     'subscriptions',
-    "tools",
+    'tools',
 ]
 
 MIDDLEWARE = [
@@ -43,23 +63,6 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
-TEMPLATES = [
-    {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-            ],
-        },
-    },
-]
-
-WSGI_APPLICATION = 'config.wsgi.application'
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -67,21 +70,13 @@ DATABASES = {
     }
 }
 
-AUTH_PASSWORD_VALIDATORS = []
-
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'Asia/Dubai'
-USE_I18N = True
-USE_TZ = True
-
 STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOW_ALL_ORIGINS = True
-
+# DRF + JWT
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -96,7 +91,5 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
 
-import os
-
+# Load secrets from environment variables
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-
